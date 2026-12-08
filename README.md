@@ -3,6 +3,8 @@
 > **Sürüm:** v1.4 kaynak kodu · **Durum:** iPhone prototipi, Xcode/iPhone/TestFlight/araç testleri bekleniyor · **Güncelleme:** 8 Aralık 2026  
 > **Temel hedef:** 2025 Opel Corsa'nın **kablosuz Apple CarPlay** bağlantısı üzerinden, uygun ve izinli koşullarda araç ekranında video izlenebilmesini sağlayan bir iPhone uygulaması geliştirmek.
 
+> **Android sürümü (8 Aralık 2026):** Galaxy A20 + Android Auto için ayrı bir uygulama `android/` klasöründe. Ayrıntılar ve kurulum: [android/README.md](android/README.md).
+
 ## 1. Kullanıcı ne istiyor?
 
 Kullanıcının asıl talebi, **CarBox** adlı uygulamayı iPhone'a kurup **2025 Opel Corsa** aracındaki **kablosuz CarPlay** ekranında kullanmak. Uygulamada özellikle:

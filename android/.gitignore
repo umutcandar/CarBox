@@ -1,0 +1,15 @@
+# Yerel / derleme çıktıları
+local.properties
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+.kotlin/
+captures/
+
+# İmza anahtarları ASLA depoya girmez
+*.jks
+*.keystore
+*.p12
+keystore.properties
