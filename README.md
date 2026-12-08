@@ -1,6 +1,6 @@
 # CarBox — Proje Ana Dokümanı
 
-> **Sürüm:** v1.4 kaynak kodu · **Durum:** iPhone prototipi, Xcode/iPhone/TestFlight/araç testleri bekleniyor · **Güncelleme:** 8 Aralık 2026  
+> **Sürüm:** v1.5 (dal `carplay-window-scene`) · **Durum:** CarPlay pencere sahnesi kodu yazıldı, **henüz Xcode'da derlenmedi**; Apple CarPlay yetkisi, iPhone/TestFlight/araç testleri bekleniyor · **Güncelleme:** 8 Aralık 2026  
 > **Temel hedef:** 2025 Opel Corsa'nın **kablosuz Apple CarPlay** bağlantısı üzerinden, uygun ve izinli koşullarda araç ekranında video izlenebilmesini sağlayan bir iPhone uygulaması geliştirmek.
 
 ## 1. Kullanıcı ne istiyor?
@@ -54,6 +54,7 @@ Kullanıcı, App Store'daki **“Car TV Media: Cast & Widgets”** uygulamasın�
 | v1.2 | `tools/preflight.sh` ile Mac'te Xcode derleme kontrolü, CarPlay kurulum notları |
 | v1.3 | Proje grupları için düzenleme ve örnek HLS URL'si |
 | v1.4 | Tarayıcı adres/hata/geçmiş iyileştirmeleri, TestFlight hazırlık rehberi |
+| v1.5 | CarPlay pencere sahnesi (`UIWindowSceneSessionRoleCarPlay`, cafari-lite/DashMirror yöntemi): araç ekranında tarayıcı + MP4/HLS oynatıcı, büyük düğmeler, fail-closed park kapısı (GPS hızı < 1 km/sa + "Park hâlindeyim" onayı), telefondan "Araca gönder", CarPlay yetki dosyaları. Eski şablon taslağı (`CarPlay-Integration/`) ve `CarPlayVideoReadiness.swift` kaldırıldı. **Derlenmedi.** |
 | v1.4 dokümantasyon güncellemesi | Bu kapsamlı README; hedef, yapılanlar, eksikler, test ve yayın planı |
 
 **“Yapıldı” ifadesi, ilgili kaynak kodun yazıldığını anlatır; gerçek iOS derlemesi veya cihazda çalıştığı anlamına gelmez.**
@@ -69,15 +70,33 @@ CarBox-v1.4/
 │   ├── BrowserModel.swift            # WKWebView, gezinme, UserDefaults kayıtları
 │   ├── BrowserWebView.swift          # SwiftUI/WKWebView köprüsü
 │   ├── ExternalVideoPlayer.swift     # AVPlayer + AirPlay rota seçicisi
-│   └── CarPlayVideoReadiness.swift   # Yalnızca koşul değerlendirme taslağı
-├── CarPlay-Integration/
-│   ├── CarPlayVideoSceneDelegate.swift  # Deneysel, derlemeye dahil DEĞİL
-│   └── SceneManifest.example.plist      # Örnek, uygulamaya otomatik bağlanmaz
+│   ├── CarPlaySceneDelegate.swift    # v1.5: araç ekranı penceresi
+│   ├── CarRootViewController.swift   # v1.5: araç arayüzü
+│   ├── CarSession.swift              # v1.5: telefon ↔ araç ortak durumu
+│   ├── ParkingGate.swift             # v1.5: fail-closed park kapısı
+│   ├── CarPlayPhonePanel.swift       # v1.5: telefondaki CarPlay kartı
+│   ├── Info.plist                    # v1.5: konum izni, sahne manifesti
+│   └── CarBox(.PhoneOnly).entitlements # v1.5: CarPlay yetkileri
 ├── tools/preflight.sh               # Mac üzerinde Xcode kontrol/derleme betiği
 ├── CARPLAY-SETUP.md                 # CarPlay koşulları ve doğrulama planı
 ├── TESTFLIGHT.md                    # İmzalama, arşiv ve TestFlight rehberi
 └── README.md                        # Bu dosya
 ```
+
+### v1.5 ile eklenen dosyalar
+
+```text
+CarBox/CarPlaySceneDelegate.swift   # Araç ekranındaki UIWindowScene'in delegesi
+CarBox/CarRootViewController.swift  # Araç arayüzü: Ana Sayfa/Geri/İleri/Yenile/Oynat, web, video, kilit ekranı
+CarBox/CarSession.swift             # Telefon ↔ araç ortak durumu, aracın kendi WKWebView'i
+CarBox/ParkingGate.swift            # Fail-closed park kapısı (CoreLocation)
+CarBox/CarPlayPhonePanel.swift      # Telefondaki CarPlay kartı ve "Park hâlindeyim" düğmesi
+CarBox/Info.plist                   # Konum izni metni, arka plan konum, CarPlay sahne manifesti
+CarBox/CarBox.entitlements          # com.apple.developer.carplay-video + carplay-audio
+CarBox/CarBox-PhoneOnly.entitlements# Yetki gelene kadar yalnızca telefon testi için
+```
+
+Ayrıntılar ve Mac adımları: `CARPLAY-SETUP.md`.
 
 ### Kullanılan teknolojiler
 - Swift / SwiftUI; iOS uygulaması
@@ -100,8 +119,8 @@ CarBox-v1.4/
 | MP4 / HLS oynatıcı | Yazıldı | Yapılmadı |
 | AirPlay cihaz seçici | Yazıldı | Yapılmadı |
 | CarPlay uygunluk modeli | Taslak | Gerçek araç verisiyle bağlı değil |
-| CarPlay sahne örneği | Deneysel, **hedef dışında** | Derlenmedi |
-| CarPlay ekranında video | **Yok** | **Yok** |
+| CarPlay pencere sahnesi (v1.5) | Yazıldı, hedefte | **Derlenmedi**, araçta denenmedi |
+| CarPlay ekranında video (v1.5) | Yazıldı (park kapılı) | **Yok** — Apple yetkisi bekleniyor |
 | Apple CarPlay video yetkisi | Alınmadı / doğrulanmadı | Yok |
 | 2025 Opel Corsa video desteği | Bilinmiyor | Doğrulanmadı |
 | Xcode tam derleme | Bekliyor | Yapılmadı |
@@ -149,7 +168,8 @@ CarBox-v1.4/
 | AirPlay | Varsa uyumlu alıcılar sistem seçicisinde listelenir |
 | İnternet yok | Uygulama çökmeden hata gösterir |
 | Uygulama kapanıp açılır | Favoriler ve geçmiş korunur |
-| CarPlay bağlantısı | **Henüz geçme kriteri sağlanmıyor; özellik yok** |
+| CarPlay bağlantısı | Araç ekranında CarBox açılır (yalnızca Apple yetkileriyle imzalı derlemede) |
+| Park kapısı | Araç hareket edince, konum yok/eskiyse veya izin yoksa araç ekranında "Sürüş sırasında video kapalı" görünür, medya durur |
 | Araç hareket hâli | Video güvenlik kuralları ihlal edilmez |
 
 ## 8. Eksikler ve öncelikli geliştirme sırası
@@ -194,6 +214,8 @@ CarBox-v1.4/
 - ZIP arşivinin bütünlüğü kontrol edildi.
 
 **Bunlar iOS SDK type-check, Xcode build, imzalama, TestFlight veya gerçek Opel Corsa testinin yerine geçmez.**
+
+**v1.5 (8 Aralık 2026):** 10 Swift dosyası Swift 6.0.3 (Linux) `swiftc -parse` ile sözdizimi açısından geçti; `Info.plist` ve yetki dosyaları Python `plistlib` ile, `project.pbxproj` Python `pbxproj` kütüphanesiyle ayrıştırıldı. iOS SDK type-check / Xcode derlemesi **yapılmadı**.
 
 ## 11. Bir sonraki geliştirici / asistan için görev tanımı
 

@@ -9,8 +9,8 @@
 6. In Xcode: Product > Archive, then Organizer > Distribute App > App Store Connect > Upload. Complete compliance and testing fields in App Store Connect; add internal testers. Apple review/approval may apply for external testing.
 
 ## Limits
-- This build is an **iPhone app**. It does not have a CarPlay video entitlement, active CarPlay scene, or working vehicle-video transport.
-- The `CarPlay-Integration` directory is an experimental, **excluded** sample, not an active feature. Do not claim CarPlay support in App Store metadata.
+- The CarPlay window scene code is not yet compiled or tested; the entitlement is not yet granted.
+- v1.5 adds a CarPlay window scene that only works when signed with Apple-granted `carplay-video` + `carplay-audio` entitlements. It relies on an undocumented scene role and is meant for personal/internal testing, not App Store release. Do not claim CarPlay support in App Store metadata. Until the entitlements are granted, set `CARBOX_ENTITLEMENTS = CarBox/CarBox-PhoneOnly.entitlements` for device builds.
 - The Apple Developer Program, signing, bundle ID, app icon, and TestFlight upload require the developer's own Apple account and Mac. No Xcode/iOS SDK build was performed here.
 - YouTube may restrict playback or embedded use under its terms; do not claim video downloading or bypasses.
 - Video should not be watched by the driver while driving.

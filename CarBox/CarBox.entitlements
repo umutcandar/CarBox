@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- İkisi birden gerekli: yalnızca carplay-video ile uygulama telefonda çalışır ama araçta hiç görünmez.
+	     Apple bu yetkileri geliştirici hesabına istek üzerine verir; verilmeden cihaz derlemesi imzalanamaz.
+	     O zamana kadar telefon testi için CARBOX_ENTITLEMENTS = CarBox/CarBox-PhoneOnly.entitlements kullanın. -->
+	<key>com.apple.developer.carplay-audio</key>
+	<true/>
+	<key>com.apple.developer.carplay-video</key>
+	<true/>
+</dict>
+</plist>
