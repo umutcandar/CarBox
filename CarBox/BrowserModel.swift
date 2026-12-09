@@ -12,8 +12,11 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
     @Published private(set) var history: [String] = []
 
     let webView = WKWebView()
+    /// Araç ekranının tarayıcısı geçmiş tutmaz; telefondaki geçmiş listesini ezmesin diye.
+    private let recordsHistory: Bool
 
-    override init() {
+    init(recordsHistory: Bool = true) {
+        self.recordsHistory = recordsHistory
         super.init()
         webView.navigationDelegate = self
         webView.allowsBackForwardNavigationGestures = true
@@ -82,6 +85,7 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
     }
 
     private func recordVisitedPage(_ pageURL: URL?) {
+        guard recordsHistory else { return }
         if let url = pageURL, url.scheme == "https" {
             let value = url.absoluteString
             history.removeAll { $0 == value }

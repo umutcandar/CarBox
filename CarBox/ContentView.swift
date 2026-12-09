@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var model = BrowserModel()
+    @ObservedObject private var carSession = CarSession.shared
     @State private var tab = 0
     @State private var query = ""
     @State private var address = ""
@@ -37,15 +38,7 @@ struct ContentView: View {
                             Label("Google'ı Aç", systemImage: "globe")
                                 .frame(maxWidth: .infinity, minHeight: 58)
                         }.buttonStyle(.bordered)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Label("CarPlay video: doğrulama bekleniyor", systemImage: "car.side.rear.open")
-                                .font(.headline)
-                            Text("Apple izni, araç desteği ve park durumu doğrulanmadan araç ekranında video etkinleşmez.")
-                                .font(.footnote).foregroundStyle(.secondary)
-                        }
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                        CarPlayPhonePanel()
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Yerel video / AirPlay").font(.headline)
                             TextField("HTTPS MP4 veya HLS (.m3u8) adresi", text: $videoAddress)
@@ -56,21 +49,24 @@ struct ContentView: View {
                                 videoAddress = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
                             }
                             .font(.footnote)
-                            Button("Videoyu Aç") {
-                                let value = videoAddress.trimmingCharacters(in: .whitespacesAndNewlines)
-                                guard let url = URL(string: value),
-                                      url.scheme == "https",
-                                      url.host != nil,
-                                      ["mp4", "m3u8"].contains(url.pathExtension.lowercased()) else {
-                                    videoError = true
-                                    return
+                            HStack {
+                                Button("Videoyu Aç") {
+                                    guard let url = validatedVideoURL() else { return }
+                                    videoURL = url
+                                }.buttonStyle(.bordered)
+                                Button {
+                                    guard let url = validatedVideoURL() else { return }
+                                    carSession.playVideo(url)
+                                } label: {
+                                    Label("Araç ekranında oynat", systemImage: "car.fill")
                                 }
-                                videoURL = url
-                            }.buttonStyle(.bordered)
+                                .buttonStyle(.bordered)
+                                .disabled(!carSession.isCarConnected)
+                            }
                             Text("AirPlay yalnızca uyumlu alıcılarla kullanılabilir; bu özellik CarPlay video aktarımı değildir.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
-                        Text("Araç ekranında video oynatma bu prototipte desteklenmez. Video yalnızca park hâlindeyken izlenmelidir.")
+                        Text("Araç ekranındaki içerik yalnızca araç dururken ve “Park hâlindeyim” onayıyla açılır. Sürücü yolda video izlememelidir.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }.padding()
                 }.navigationTitle("Ana Sayfa")
@@ -98,6 +94,13 @@ struct ContentView: View {
                         Spacer()
                         Button { model.addFavorite() } label: { Image(systemName: "star") }
                             .disabled(model.currentURL == nil)
+                        Spacer()
+                        Button {
+                            if let url = model.currentURL { carSession.sendPage(url) }
+                        } label: {
+                            Label("Araca gönder", systemImage: "car.fill")
+                        }
+                        .disabled(model.currentURL == nil || !carSession.isCarConnected)
                     }.padding(.horizontal, 24)
                     if model.isLoading {
                         ProgressView().padding(.horizontal)
@@ -150,6 +153,18 @@ struct ContentView: View {
         } message: {
             Text("HTTPS üzerinden doğrudan MP4 veya HLS (.m3u8) bağlantısı gir.")
         }
+    }
+
+    private func validatedVideoURL() -> URL? {
+        let value = videoAddress.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = URL(string: value),
+              url.scheme == "https",
+              url.host != nil,
+              ["mp4", "m3u8"].contains(url.pathExtension.lowercased()) else {
+            videoError = true
+            return nil
+        }
+        return url
     }
 
     private func searchYouTube() {

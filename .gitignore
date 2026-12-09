@@ -1,0 +1,9 @@
+# Android derleme çıktıları (kaynaklar android-auto dalında)
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore
+keystore.properties
+__pycache__/
+*.pyc

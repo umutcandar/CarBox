@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Diğer anahtarlar (CFBundle*, başlatma ekranı, yönler) GENERATE_INFOPLIST_FILE ile Xcode tarafından eklenir. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>CarBox, araç ekranında videonun yalnızca araç dururken açılması için konumunu kullanarak aracın hareket edip etmediğini kontrol eder. Konum kaydedilmez ve hiçbir yere gönderilmez.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>CarBox, araç ekranında videonun yalnızca araç dururken açılması için konumunu kullanarak aracın hareket edip etmediğini kontrol eder. Konum kaydedilmez ve hiçbir yere gönderilmez.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<!-- Sahneler: telefon penceresi SwiftUI WindowGroup ile otomatik gelir. Araç ekranı, belgelenmemiş
+	     "UIWindowSceneSessionRoleCarPlay" rolündeki düz bir UIWindowScene'dir (cafari-lite / DashMirror yöntemi).
+	     iOS bu sahneyi yalnızca uygulama carplay-video VE carplay-audio yetkileriyle imzalanmışsa oluşturur. -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleCarPlay</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlay</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+</dict>
+</plist>
