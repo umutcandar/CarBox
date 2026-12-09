@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_forward.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_forward.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_play.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/layout_activity_main.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_back.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/layout_car_content.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/layout/car_content.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/xml_automotive_app_desc.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/xml/automotive_app_desc.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_car.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_car.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_play_pause.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_play_pause.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_home.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_launcher.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.candarnetwork.carbox.app-debug-33:/drawable_ic_reload.xml.flat",
+        "source": "com.candarnetwork.carbox.app-main-35:/drawable/ic_reload.xml"
+    }
+]

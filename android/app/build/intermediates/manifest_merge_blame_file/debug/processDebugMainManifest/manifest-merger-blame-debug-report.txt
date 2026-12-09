@@ -1,0 +1,250 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.candarnetwork.carbox"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="30"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:5:5-67
+11-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+12-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:6:5-79
+12-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+13-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:7:5-81
+13-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:7:22-78
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+14-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:8:5-77
+14-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:8:22-74
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+15-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:9:5-86
+15-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:9:22-83
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:10:5-77
+16-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:10:22-74
+17    <!-- Android Auto: harita yüzeyine çizim (Car App Library) -->
+18    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+18-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:12:5-77
+18-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:12:22-74
+19    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+19-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:13:5-71
+19-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:13:22-68
+20
+21    <uses-feature
+21-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:15:5-17:36
+22        android:name="android.hardware.location.gps"
+22-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:16:9-53
+23        android:required="false" />
+23-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:17:9-33
+24
+25    <queries>
+25-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:23:5-28:15
+26        <provider
+26-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:24:9-27:43
+27            android:name="androidx.car.app.connection.provider"
+27-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:25:13-64
+28            android:authorities="androidx.car.app.connection" />
+28-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:26:13-62
+29    </queries>
+30
+31    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+31-->[androidx.media3:media3-common:1.8.0] /home/box/.gradle/caches/8.14.8/transforms/d18efc9569d77aadc9baf4cf21128926/transformed/media3-common-1.8.0/AndroidManifest.xml:22:5-79
+31-->[androidx.media3:media3-common:1.8.0] /home/box/.gradle/caches/8.14.8/transforms/d18efc9569d77aadc9baf4cf21128926/transformed/media3-common-1.8.0/AndroidManifest.xml:22:22-76
+32
+33    <permission
+33-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+34        android:name="com.candarnetwork.carbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+34-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+35        android:protectionLevel="signature" />
+35-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+36
+37    <uses-permission android:name="com.candarnetwork.carbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+37-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+37-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+38
+39    <application
+39-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:19:5-61:19
+40        android:allowBackup="false"
+40-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:20:9-36
+41        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+41-->[androidx.core:core:1.17.0] /home/box/.gradle/caches/8.14.8/transforms/6cb6077b3146e1a884ea8804ea652751/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+42        android:debuggable="true"
+43        android:extractNativeLibs="false"
+44        android:icon="@drawable/ic_launcher"
+44-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:21:9-45
+45        android:label="@string/app_name"
+45-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:22:9-41
+46        android:supportsRtl="true"
+46-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:23:9-35
+47        android:theme="@style/Theme.CarBox" >
+47-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:24:9-44
+48        <meta-data
+48-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:27:9-29:59
+49            android:name="com.google.android.gms.car.application"
+49-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:28:13-66
+50            android:resource="@xml/automotive_app_desc" />
+50-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:29:13-56
+51        <meta-data
+51-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:30:9-32:33
+52            android:name="androidx.car.app.minCarApiLevel"
+52-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:31:13-59
+53            android:value="1" />
+53-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:32:13-30
+54
+55        <activity
+55-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:34:9-43:20
+56            android:name="com.candarnetwork.carbox.MainActivity"
+56-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:35:13-41
+57            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+57-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:36:13-87
+58            android:exported="true"
+58-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:37:13-36
+59            android:launchMode="singleTask" >
+59-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:38:13-44
+60            <intent-filter>
+60-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:39:13-42:29
+61                <action android:name="android.intent.action.MAIN" />
+61-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:40:17-69
+61-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:40:25-66
+62
+63                <category android:name="android.intent.category.LAUNCHER" />
+63-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:41:17-77
+63-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:41:27-74
+64            </intent-filter>
+65        </activity>
+66
+67        <!--
+68             Araç ekranı: Car App Library "navigation" kategorisi. Yalnızca harita yüzeyi (Surface)
+69             verdiği için kullanılıyor; içerik bu yüzeye VirtualDisplay + Presentation ile çizilir.
+70        -->
+71        <service
+71-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:47:9-55:19
+72            android:name="com.candarnetwork.carbox.car.CarBoxCarAppService"
+72-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:48:13-52
+73            android:exported="true" >
+73-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:49:13-36
+74            <intent-filter>
+74-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:51:13-54:29
+75                <action android:name="androidx.car.app.CarAppService" />
+75-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:52:17-73
+75-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:52:25-70
+76
+77                <category android:name="androidx.car.app.category.NAVIGATION" />
+77-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:53:17-81
+77-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:53:27-78
+78            </intent-filter>
+79        </service>
+80        <service
+80-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:57:9-60:56
+81            android:name="com.candarnetwork.carbox.ParkingLocationService"
+81-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:58:13-51
+82            android:exported="false"
+82-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:59:13-37
+83            android:foregroundServiceType="location" />
+83-->/workspace/CarBox/android/app/src/main/AndroidManifest.xml:60:13-53
+84        <service
+84-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:24:9-34:19
+85            android:name="androidx.car.app.CarAppMetadataHolderService"
+85-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:25:13-72
+86            android:enabled="false"
+86-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:26:13-36
+87            android:exported="false"
+87-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:27:13-37
+88            android:process="" >
+88-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:28:13-31
+89            <meta-data
+89-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:31:13-33:89
+90                android:name="androidx.car.app.CarAppMetadataHolderService.CAR_HARDWARE_MANAGER"
+90-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:32:17-97
+91                android:value="androidx.car.app.hardware.ProjectedCarHardwareManager" />
+91-->[androidx.car.app:app-projected:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/00be94f1c5b66bde2d4ac06aab2b6434/transformed/app-projected-1.7.0/AndroidManifest.xml:33:17-86
+92        </service>
+93
+94        <activity
+94-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:31:9-34:75
+95            android:name="androidx.car.app.CarAppPermissionActivity"
+95-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:32:13-69
+96            android:exported="false"
+96-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:33:13-37
+97            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+97-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:34:13-72
+98
+99        <receiver
+99-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:36:9-38:40
+100            android:name="androidx.car.app.notification.CarAppNotificationBroadcastReceiver"
+100-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:37:13-93
+101            android:exported="false" />
+101-->[androidx.car.app:app:1.7.0] /home/box/.gradle/caches/8.14.8/transforms/d028ce98d27d85813da6eb444829ba73/transformed/app-1.7.0/AndroidManifest.xml:38:13-37
+102
+103        <provider
+103-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+104            android:name="androidx.startup.InitializationProvider"
+104-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+105            android:authorities="com.candarnetwork.carbox.androidx-startup"
+105-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+106            android:exported="false" >
+106-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+107            <meta-data
+107-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+108                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+108-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+109                android:value="androidx.startup" />
+109-->[androidx.emoji2:emoji2:1.3.0] /home/box/.gradle/caches/8.14.8/transforms/0db3cc8247a23e961960a680df26e864/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+110            <meta-data
+110-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/box/.gradle/caches/8.14.8/transforms/76870cde577ea667f7d1a8b1c3d125bc/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:29:13-31:52
+111                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+111-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/box/.gradle/caches/8.14.8/transforms/76870cde577ea667f7d1a8b1c3d125bc/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:30:17-78
+112                android:value="androidx.startup" />
+112-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/box/.gradle/caches/8.14.8/transforms/76870cde577ea667f7d1a8b1c3d125bc/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:31:17-49
+113            <meta-data
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+114                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+115                android:value="androidx.startup" />
+115-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+116        </provider>
+117
+118        <receiver
+118-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+119            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+119-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+120            android:directBootAware="false"
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+121            android:enabled="true"
+121-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+122            android:exported="true"
+122-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+123            android:permission="android.permission.DUMP" >
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+124            <intent-filter>
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+125                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+126            </intent-filter>
+127            <intent-filter>
+127-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+128                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+129            </intent-filter>
+130            <intent-filter>
+130-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+131                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+132            </intent-filter>
+133            <intent-filter>
+133-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+134                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/box/.gradle/caches/8.14.8/transforms/0a7ffc1a9e65f6a6e4f2c814a8fdd09b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+135            </intent-filter>
+136        </receiver>
+137    </application>
+138
+139</manifest>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#00BCD4</color>
+    <color name="card">#1E2226</color>
+    <color name="muted">#9E9E9E</color>
+    <color name="ok">#4CAF50</color>
+    <color name="warn">#FF9800</color>
+    <string name="address_hint">Web adresi veya arama</string>
+    <string name="app_name">CarBox</string>
+    <string name="back">Geri</string>
+    <string name="car_connected">Android Auto bağlı</string>
+    <string name="car_home_hint">Arama ve giriş telefondan yapılır. Telefondaki “Bu sayfayı araca gönder” ile sayfa veya video buraya gelir.</string>
+    <string name="car_not_connected">Android Auto bağlı değil</string>
+    <string name="confirm_parked">Park hâlindeyim</string>
+    <string name="content_allowed">Araç ekranında içerik açık</string>
+    <string name="driving_locked">Sürüş sırasında video kapalı</string>
+    <string name="fill_sample">Örnek HLS</string>
+    <string name="forward">İleri</string>
+    <string name="gate_note">Onay; araç hareket edince, Android Auto bağlantısı kopunca veya konum doğrulanamayınca geçersiz olur. Arama ve giriş telefondan yapılır.</string>
+    <string name="go">Git</string>
+    <string name="home">Ana Sayfa</string>
+    <string name="invalid_video">Geçersiz video bağlantısı. HTTPS üzerinden doğrudan MP4 veya HLS (.m3u8) adresi gir.</string>
+    <string name="location_rationale">CarBox, araç ekranında videonun yalnızca araç dururken açılması için konumu kullanır. Konum kaydedilmez, hiçbir yere gönderilmez.</string>
+    <string name="notif_channel">Park kontrolü</string>
+    <string name="notif_text">Araç ekranındaki içerik yalnızca araç dururken gösterilir.</string>
+    <string name="notif_title">CarBox park kontrolü açık</string>
+    <string name="open_google">Google\'ı Aç</string>
+    <string name="open_youtube">YouTube\'u Aç</string>
+    <string name="play_on_car">Araç ekranında oynat</string>
+    <string name="play_on_phone">Telefonda oynat</string>
+    <string name="play_pause">Oynat / Duraklat</string>
+    <string name="reason_gps_off">GPS kapalı. Telefonda Konum\'u aç.</string>
+    <string name="reason_moving">Araç hareket ediyor.</string>
+    <string name="reason_no_fix">Güncel GPS ölçümü yok. Park durumu doğrulanamadığı için içerik kapalı.</string>
+    <string name="reason_not_confirmed">Telefondaki CarBox ekranında “Park hâlindeyim” onayını ver.</string>
+    <string name="reason_permission">Konum izni yok. Telefonda CarBox\'ı açıp konum iznini ver (Tam konum).</string>
+    <string name="reason_waiting">Araç durdu; içerik birkaç saniye içinde açılacak.</string>
+    <string name="reload">Yenile</string>
+    <string name="revoke_parked">Park onayını kaldır</string>
+    <string name="search_youtube_hint">YouTube\'da ara</string>
+    <string name="send_page_to_car">Bu sayfayı araca gönder</string>
+    <string name="sent_to_car">Araç ekranına gönderildi</string>
+    <string name="speed_format">Hız: %1$.1f km/sa</string>
+    <string name="speed_unknown">Hız: ölçülemiyor</string>
+    <string name="tagline">YouTube ve internet, park hâlinde araç ekranında</string>
+    <string name="video_hint">HTTPS MP4 veya HLS (.m3u8) adresi</string>
+    <style name="Theme.CarBox" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#00BCD4</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#00BCD4</item>
+        <item name="android:windowBackground">#101214</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+    </style>
+    <style name="Theme.CarBox.Car" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+    </style>
+</resources>

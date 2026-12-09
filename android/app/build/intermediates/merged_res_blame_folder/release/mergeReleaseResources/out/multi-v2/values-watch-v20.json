@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.candarnetwork.carbox.app-mergeReleaseResources-31:/values-watch-v20/values-watch-v20.xml",
+            "map": [
+                {
+                    "source": "/home/box/.gradle/caches/8.14.8/transforms/2cc64b56cccbf0065e2c56ffbc3ffd93/transformed/appcompat-1.7.1/res/values-watch-v20/values-watch-v20.xml",
+                    "from": {
+                        "startLines": "2,5,8",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,214,385",
+                        "endLines": "4,7,10",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "209,380,553"
+                    }
+                }
+            ]
+        }
+    ]
+}

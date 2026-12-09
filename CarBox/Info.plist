@@ -5,6 +5,8 @@
 	<!-- Diğer anahtarlar (CFBundle*, başlatma ekranı, yönler) GENERATE_INFOPLIST_FILE ile Xcode tarafından eklenir. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>CarBox, araç ekranında videonun yalnızca araç dururken açılması için konumunu kullanarak aracın hareket edip etmediğini kontrol eder. Konum kaydedilmez ve hiçbir yere gönderilmez.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>CarBox, araç ekranında videonun yalnızca araç dururken açılması için konumunu kullanarak aracın hareket edip etmediğini kontrol eder. Konum kaydedilmez ve hiçbir yere gönderilmez.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>

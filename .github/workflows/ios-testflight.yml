@@ -1,0 +1,115 @@
+name: iOS derleme ve TestFlight
+
+on:
+  push:
+    branches: [carplay-window-scene]
+    paths: ["CarBox/**", "CarBox.xcodeproj/**", ".github/workflows/ios-testflight.yml", "tools/**"]
+  pull_request:
+    paths: ["CarBox/**", "CarBox.xcodeproj/**", ".github/workflows/ios-testflight.yml"]
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: "İmzala ve TestFlight'a yükle"
+        type: boolean
+        default: true
+
+env:
+  BUNDLE_ID: com.candarnetwork.carbox
+  # CarPlay yetkileri Apple tarafından verilene kadar yalnızca telefon yetki dosyası ile imzalanır.
+  PHONE_ENTITLEMENTS: CarBox/CarBox-PhoneOnly.entitlements
+
+jobs:
+  build:
+    name: Derleme denetimi (imzasız)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode sürümü
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app && xcodebuild -version
+      - name: plist denetimi
+        run: |
+          plutil -lint CarBox.xcodeproj/project.pbxproj CarBox/Info.plist CarBox/*.entitlements
+      - name: Cihaz için derle (imzasız)
+        run: |
+          set -o pipefail
+          xcodebuild -project CarBox.xcodeproj -scheme CarBox -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CARBOX_ENTITLEMENTS="$PHONE_ENTITLEMENTS" CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+  testflight:
+    name: İmzala ve TestFlight'a yükle
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.testflight
+    runs-on: macos-26
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      TESTER_EMAILS: ${{ secrets.TESTFLIGHT_TESTER_EMAILS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gizli değerler var mı?
+        run: |
+          missing=""
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY APPLE_TEAM_ID; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Eksik depo gizli değerleri:$missing (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - name: API anahtarını hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          python3 -m pip install --quiet --break-system-packages "pyjwt[crypto]"
+      - name: Bundle ID ve App Store Connect uygulama kaydı
+        run: python3 tools/asc_testflight.py preflight "$BUNDLE_ID" CarBox
+      - name: Xcode sürümü
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app && xcodebuild -version
+      - name: Arşivle (otomatik imzalama)
+        run: |
+          set -o pipefail
+          BUILD_NUMBER=$((100 + GITHUB_RUN_NUMBER))
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          xcodebuild -project CarBox.xcodeproj -scheme CarBox -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/CarBox.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" CARBOX_ENTITLEMENTS="$PHONE_ENTITLEMENTS" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive | tee archive.log | grep -E "error:|ARCHIVE" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log
+      - name: App Store Connect'e yükle
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+            <key>testFlightInternalTestingOnly</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/CarBox.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tee export.log | grep -E "error:|EXPORT|Upload|upload" || true
+          grep -q "EXPORT SUCCEEDED" export.log
+      - name: İşlenmeyi bekle, dahili test grubunu ve test kullanıcısını ayarla
+        run: |
+          IFS=',' read -ra EMAILS <<< "${TESTER_EMAILS:-}"
+          python3 tools/asc_testflight.py testers "$BUNDLE_ID" "$BUILD_NUMBER" "${EMAILS[@]}"
+      - name: Temizlik
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
