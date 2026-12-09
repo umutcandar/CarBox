@@ -1,16 +1,29 @@
-# CarBox v1.4 — TestFlight release checklist
+# CarBox iOS — TestFlight
 
-## On the Mac
-1. Open `CarBox.xcodeproj` in Xcode. Run `bash tools/preflight.sh` from this folder.
-2. Select target CarBox > Signing & Capabilities. Choose your Apple Developer team.
-3. Change `com.carbox.app.placeholder` to a unique bundle identifier owned by your team. Both Debug and Release configurations must use it.
-4. Set an app icon in Assets and ensure all App Store Connect required metadata and privacy disclosures are accurate. An icon is **not included** in this package.
-5. Test the app on an iPhone: YouTube webpage, browser, bookmarks, history, direct HTTPS MP4/HLS playback, route picker, bad URLs, no network.
-6. In Xcode: Product > Archive, then Organizer > Distribute App > App Store Connect > Upload. Complete compliance and testing fields in App Store Connect; add internal testers. Apple review/approval may apply for external testing.
+Bu derleme **yalnızca telefon** yetki dosyasıyla (`CarBox/CarBox-PhoneOnly.entitlements`) imzalanır. Apple carplay-video + carplay-audio yetkilerini verene kadar CarBox CarPlay ekranında görünmez; telefonda tarayıcı, video ve park kapısı test edilebilir.
 
-## Limits
-- The CarPlay window scene code is not yet compiled or tested; the entitlement is not yet granted.
-- v1.5 adds a CarPlay window scene that only works when signed with Apple-granted `carplay-video` + `carplay-audio` entitlements. It relies on an undocumented scene role and is meant for personal/internal testing, not App Store release. Do not claim CarPlay support in App Store metadata. Until the entitlements are granted, set `CARBOX_ENTITLEMENTS = CarBox/CarBox-PhoneOnly.entitlements` for device builds.
-- The Apple Developer Program, signing, bundle ID, app icon, and TestFlight upload require the developer's own Apple account and Mac. No Xcode/iOS SDK build was performed here.
-- YouTube may restrict playback or embedded use under its terms; do not claim video downloading or bypasses.
-- Video should not be watched by the driver while driving.
+- Bundle ID: `com.candarnetwork.carbox` · Sürüm 1.5.0 · Yapı numarası = 100 + iş akışı çalıştırma numarası
+- iş akışı: `.github/workflows/ios-testflight.yml` (GitHub macOS 26 / Xcode 26.6)
+
+## Bir kez yapılacaklar
+
+1. **App Store Connect API anahtarı:** App Store Connect › Kullanıcılar ve Erişim › Entegrasyonlar › App Store Connect API › Takım Anahtarları › **+**. Ad: `CarBox CI`, erişim: **App Manager** (veya Admin). `.p8` dosyasını indir (yalnızca bir kez indirilebilir). Sayfadaki **Issuer ID** ve **Key ID**'yi not al.
+2. **Team ID:** developer.apple.com › Account › Membership details › Team ID.
+3. GitHub › umutcandar/CarBox › Settings › Secrets and variables › Actions › **New repository secret**:
+   - `ASC_KEY_ID` — Key ID
+   - `ASC_ISSUER_ID` — Issuer ID
+   - `ASC_PRIVATE_KEY` — `.p8` dosyasının tüm içeriği (`-----BEGIN PRIVATE KEY-----` dahil)
+   - `APPLE_TEAM_ID` — Team ID
+   - `TESTFLIGHT_TESTER_EMAILS` (isteğe bağlı) — App Store Connect hesabının e-postası
+4. **Uygulama kaydı** (Apple API'si bunu yapmaya izin vermiyor): App Store Connect › Uygulamalar › **+ › Yeni Uygulama** › iOS, Ad: `CarBox` (alınmışsa `CarBox Candar`), dil: Türkçe, Bundle ID: `com.candarnetwork.carbox` (listede yoksa önce iş akışını bir kez çalıştır; Bundle ID'yi o kaydeder), SKU: `carbox-ios`, Tam Erişim.
+
+## Her yükleme
+
+GitHub › Actions › **iOS derleme ve TestFlight** › Run workflow (dal: `carplay-window-scene`). İş akışı Bundle ID'yi kaydeder, otomatik imzalar, yükler, Apple'ın işlemesini bekler ve "Candar Dahili" dahili test grubunu (tüm derlemelere erişim) kurar.
+
+iPhone'da **TestFlight** uygulamasını kur, aynı Apple hesabıyla giriş yap ve CarBox'ı yükle.
+
+## Sınırlar
+- CarPlay ekranı Apple yetkileri gelmeden açılmaz; App Store meta verisinde CarPlay desteği iddia etme.
+- YouTube oynatma kısıtlamaları geçerli; video indirme/atlama yok.
+- Sürücü araç hareket ederken video izlememeli; park kapısı gevşetilmemeli.
